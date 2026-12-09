@@ -1,36 +1,37 @@
 # Hybrid Image Encryption
 
-An experimental image encryption and decryption
-pipeline combining mathematical transformations,
-pixel scrambling, XOR masking and chaotic maps.
+An academic image encryption project exploring two mathematical encryption and decryption models using color-space transformations, pixel scrambling, XOR masking and chaotic maps.
 
-## Encryption Pipeline
+## Model 1 — Projectile Motion and Arnold's Cat Map
 
-1. RGB image preprocessing and square resizing
-2. RGB to HSV color space conversion
-3. Hue rotation
-4. Seeded row and column permutation
-5. Pseudo-random XOR masking
-6. Projectile motion-based pixel scrambling
-7. Arnold's Cat Map (5 iterations)
+- HSV color-space transformation
+- Fixed-angle hue rotation
+- Seeded row and column permutation
+- XOR masking
+- Projectile motion-based scrambling
+- Arnold's Cat Map
+- Reverse decryption pipeline
 
-## Decryption Pipeline
+Notebook: `model_1_projectile_arnold.ipynb`
 
-1. Inverse Arnold's Cat Map
-2. Reverse projectile motion scrambling
-3. XOR reversal
-4. Inverse row and column permutation
-5. Inverse hue rotation
-6. HSV to RGB conversion
+## Model 2 — SHM, Golden Ratio and Hénon Map
 
-## Features
+- Golden ratio-based per-pixel hue rotation
+- Seeded row and column permutation
+- Pseudo-random XOR masking
+- Simple Harmonic Motion-based scrambling
+- Hénon Map-based permutation
+- Inverse transformations for image reconstruction
 
-- Multi-stage image encryption
-- Reversible mathematical transformations
-- Seed-based pixel permutation
-- Chaotic spatial scrambling
-- Intermediate image visualization
-- Absolute image difference analysis
+Notebook: `model_2_shm_golden_ratio_henon.ipynb`
+
+## Experimental Analysis
+
+- Shannon entropy
+- Peak Signal-to-Noise Ratio (PSNR)
+- Histogram distribution and uniformity
+- Pixel-change and intensity-difference measurements
+- Visual comparison of original, encrypted and reconstructed images
 
 ## Technology Stack
 
@@ -43,28 +44,32 @@ pixel scrambling, XOR masking and chaotic maps.
 
 ## Installation
 
-    pip install numpy opencv-python matplotlib scikit-image notebook
+```bash
+pip install -r requirements.txt
+```
 
-## Running the Project
+## Usage
 
-    jupyter notebook
+```bash
+jupyter notebook
+```
 
-Open image_encryption.ipynb and execute all cells
-sequentially.
+Open either model's notebook and execute the cells sequentially.
 
-The notebook uses a built-in sample image from
-scikit-image. No external image is required.
+## Limitations and Future Work
 
-## Limitations
+- Fixed demonstration seeds and mathematical parameters.
+- Potential reconstruction differences due to color-space conversion.
+- Standardized differential NPCR and UACI testing.
+- Improved scrambling and cryptographic key management.
+- Further cryptanalysis and security validation.
 
-This is an academic image encryption prototype.
-It uses fixed demonstration seeds and parameters
-and has not been validated for cryptographic security.
+This project is an academic prototype and is not intended for production cryptographic applications.
 
 ## Author
 
-Atul Kumar
-B.Tech Computer Science and Engineering
+Atul Kumar  
+B.Tech Computer Science and Engineering  
 NIT Jamshedpur
 
 GitHub: https://github.com/atulk3109
